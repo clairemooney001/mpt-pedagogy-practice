@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ontario MPT Pedagogy Practice Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e5631 0%, #2d7a47 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .start-screen, .quiz-screen, .results-screen {
+            display: none;
+        }
+
+        .start-screen.active, .quiz-screen.active, .results-screen.active {
+            display: block;
+        }
+
+        .settings {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .settings h2 {
+            color: #1e5631;
+            margin-bottom: 20px;
+        }
+
+        .setting-group {
+            margin-bottom: 20px;
+        }
+
+        .setting-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .setting-group select, .setting-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .setting-group select:focus, .setting-group input:focus {
+            outline: none;
+            border-color: #1e5631;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #1e5631 0%, #2d7a47 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 86, 49, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-header {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .question-number {
+            color: #1e5631;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .progress-text {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .options {
+            list-style: none;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: #1e5631;
+            background: #f8fff8;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .option.selected {
+            border-color: #1e5631;
+            background: #f0f8f0;
+        }
+
+        .option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+
+        .feedback h3 {
+            margin-bottom: 10px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: white;
+            color: #1e5631;
+            border: 2px solid #1e5631;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #1e5631;
+            color: white;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results-summary {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .score {
+            font-size: 3em;
+            color: #1e5631;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .pass-fail {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+
+        .pass {
+            color: #28a745;
+        }
+
+        .fail {
+            color: #dc3545;
+        }
+
+        .review-section {
+            margin-top: 30px;
+        }
+
+        .review-question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .review-question.correct {
+            border-left: 5px solid #28a745;
+        }
+
+        .review-question.incorrect {
+            border-left: 5px solid #dc3545;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .review-status {
+            font-weight: 600;
+            padding: 5px 15px;
+            border-radius: 5px;
+        }
+
+        .review-status.correct {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .review-status.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .answer-comparison {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .answer-label {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            padding: 15px;
+            background: #e8f4f8;
+            border-left: 4px solid #1e5631;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .nav-btn, .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Ontario MPT Pedagogy Practice Test</h1>
+            <p>Based on Growing Success, Learning for All, and Ontario Math Curriculum</p>
+        </div>
+
+        <div class="content">
+            <!-- Start Screen -->
+            <div class="start-screen active">
+                <div class="settings">
+                    <h2>Test Settings</h2>
+                    <div class="setting-group">
+                        <label for="numQuestions">Number of Questions:</label>
+                        <select id="numQuestions">
+                            <option value="10">10 Questions</option>
+                            <option value="20" selected>20 Questions</option>
+                            <option value="30">30 Questions</option>
+                            <option value="40">40 Questions</option>
+                            <option value="50">50 Questions</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="startQuiz()">Start Practice Test</button>
+                </div>
+                <div style="padding: 20px; background: #e8f4f8; border-radius: 10px; margin-top: 20px;">
+                    <h3 style="color: #1e5631; margin-bottom: 15px;">About This Practice Test</h3>
+                    <p style="margin-bottom: 10px;">This practice test contains 120 questions covering key pedagogy topics from:</p>
+                    <ul style="margin-left: 30px; margin-top: 10px;">
+                        <li><strong>Growing Success:</strong> Assessment, evaluation, achievement charts, learning skills</li>
+                        <li><strong>Learning for All:</strong> UDL, differentiated instruction, tiered approach</li>
+                        <li><strong>Ontario Math Curriculum:</strong> Mathematical processes, strands, social-emotional learning</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Passing Grade:</strong> 70% or higher (as on the actual MPT)</p>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div class="quiz-screen">
+                <div class="question-container">
+                    <div class="question-header">
+                        <span class="question-number"></span>
+                        <span class="progress-text"></span>
+                    </div>
+                    <div class="question-text"></div>
+                    <ul class="options"></ul>
+                    <div class="feedback"></div>
+                </div>
+                <div class="navigation">
+                    <button class="nav-btn" onclick="previousQuestion()" id="prevBtn">Previous</button>
+                    <button class="btn" onclick="checkAnswer()" id="checkBtn">Check Answer</button>
+                    <button class="nav-btn" onclick="nextQuestion()" id="nextBtn" style="display: none;">Next Question</button>
+                    <button class="btn" onclick="finishQuiz()" id="finishBtn" style="display: none;">Finish Test</button>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div class="results-screen">
+                <div class="results-summary">
+                    <h2>Test Complete!</h2>
+                    <div class="score"></div>
+                    <div class="pass-fail"></div>
+                    <p>You answered <span id="correctCount"></span> out of <span id="totalCount"></span> questions correctly.</p>
+                    <button class="btn" onclick="restartQuiz()" style="margin-top: 20px;">Take Another Practice Test</button>
+                </div>
+                <div class="review-section">
+                    <h2 style="color: #1e5631; margin-bottom: 20px;">Review Your Answers</h2>
+                    <div id="reviewContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Question Bank - 120 Questions
+        const questionBank = [
+            // Growing Success Questions (40 questions)
+            {
+                question: "According to Growing Success, what is the primary purpose of assessment and evaluation?",
+                options: [
+                    "To improve student learning",
+                    "To measure program effectiveness",
+                    "To provide evidence for accountability",
+                    "To communicate achievement to parents"
+                ],
+                correct: 0,
+                explanation: "Growing Success explicitly states that 'the primary purpose of assessment and evaluation is to improve student learning.' While assessment serves other purposes, this is identified as the primary one that guides all assessment practices in Ontario schools.",
+                source: "Growing Success, Fundamental Principles"
+            },
+            {
+                question: "How many fundamental principles of assessment and evaluation are outlined in Growing Success?",
+                options: [
+                    "Five",
+                    "Six",
+                    "Seven",
+                    "Eight"
+                ],
+                correct: 2,
+                explanation: "Growing Success outlines seven fundamental principles that guide assessment, evaluation, and reporting practices in Ontario schools. These principles ensure practices are fair, transparent, and equitable for all students.",
+                source: "Growing Success, p. 6"
+            },
+            {
+                question: "Which term is NOT one of the four categories in the Achievement Chart?",
+                options: [
+                    "Application",
+                    "Thinking",
+                    "Problem Solving",
+                    "Communication"
+                ],
+                correct: 2,
+                explanation: "The four categories of the Achievement Chart are: Knowledge and Understanding, Thinking, Communication, and Application. Problem Solving is not a separate category but is assessed within these four categories.",
+                source: "Growing Success, Achievement Chart"
+            },
+            {
+                question: "According to Growing Success, what does Level 3 represent?",
+                options: [
+                    "Achievement above the provincial standard",
+                    "The provincial standard",
+                    "Achievement approaching the provincial standard",
+                    "Achievement well above the provincial standard"
+                ],
+                correct: 1,
+                explanation: "Level 3 represents the provincial standard. Students performing at Level 3 are meeting the curriculum expectations at a level appropriate for their grade.",
+                source: "Growing Success, Performance Standards"
+            },
+            {
+                question: "Which term is NOT used for evaluating learning skills and work habits in Growing Success?",
+                options: [
+                    "Very Good",
+                    "Good",
+                    "Satisfactory",
+                    "Needs Improvement"
+                ],
+                correct: 0,
+                explanation: "The four terms used to evaluate learning skills and work habits are: Excellent, Good, Satisfactory, and Needs Improvement. 'Very Good' is not one of the four terms.",
+                source: "Growing Success, Learning Skills and Work Habits"
+            },
+            {
+                question: "How many learning skills and work habits are identified in Growing Success?",
+                options: [
+                    "Four",
+                    "Five",
+                    "Six",
+                    "Seven"
+                ],
+                correct: 2,
+                explanation: "Growing Success identifies six learning skills and work habits: Responsibility, Organization, Independent Work, Collaboration, Initiative, and Self-Regulation.",
+                source: "Growing Success, p. 11"
+            },
+            {
+                question: "According to Growing Success, which student behaviour demonstrates the learning skill of collaboration?",
+                options: [
+                    "The student meets assignment deadlines consistently",
+                    "The student works with others and values diverse perspectives",
+                    "The student monitors their own progress toward goals",
+                    "The student looks for opportunities to extend their learning"
+                ],
+                correct: 1,
+                explanation: "Collaboration involves responding positively to the ideas, opinions, values, and traditions of others, working effectively in groups, and building healthy peer relationships.",
+                source: "Growing Success, p. 11"
+            },
+            {
+                question: "What type of assessment takes place before instruction begins?",
+                options: [
+                    "Formative assessment",
+                    "Summative assessment",
+                    "Diagnostic assessment",
+                    "Interim assessment"
+                ],
+                correct: 2,
+                explanation: "Diagnostic assessment takes place before instruction begins. It is used to determine students' readiness to learn new knowledge and skills, as well as to obtain information about their prior knowledge and skills.",
+                source: "Growing Success, p. 31"
+            },
+            {
+                question: "Which type of assessment occurs frequently and is embedded in instruction?",
+                options: [
+                    "Diagnostic assessment",
+                    "Formative assessment",
+                    "Summative assessment",
+                    "Performance assessment"
+                ],
+                correct: 1,
+                explanation: "Formative assessment is assessment for learning that occurs frequently during instruction. It provides descriptive feedback to students and helps guide instruction.",
+                source: "Growing Success, Assessment Types"
+            },
+            {
+                question: "According to Growing Success, what is assessment of learning also known as?",
+                options: [
+                    "Diagnostic assessment",
+                    "Benchmark assessment",
+                    "Summative assessment",
+                    "Progress monitoring"
+                ],
+                correct: 2,
+                explanation: "Assessment of learning is also known as summative assessment or evaluation. It occurs at the end of a period of learning to make judgments about student achievement.",
+                source: "Growing Success, p. 31"
+            },
+            {
+                question: "Ontario uses which approach to assessment and evaluation?",
+                options: [
+                    "Norm-referenced assessment",
+                    "Criterion-referenced assessment",
+                    "Ipsative assessment",
+                    "Standards-based grading"
+                ],
+                correct: 1,
+                explanation: "Ontario uses criterion-referenced assessment and evaluation, meaning students' work is assessed against established criteria and provincial performance standards, not compared to other students.",
+                source: "Growing Success, p. 16"
+            },
+            {
+                question: "Which category of the Achievement Chart requires students to make connections within and between various contexts?",
+                options: [
+                    "Knowledge and Understanding",
+                    "Thinking",
+                    "Communication",
+                    "Application"
+                ],
+                correct: 3,
+                explanation: "The Application category requires students to apply knowledge and skills in familiar contexts, transfer knowledge and skills to new contexts, and make connections within and between various contexts.",
+                source: "Growing Success, Achievement Chart"
+            },
+            {
+                question: "According to Growing Success, where are accommodations for students with special education needs documented?",
+                options: [
+                    "The student's Ontario Student Record (OSR)",
+                    "The student's Individual Education Plan (IEP)",
+                    "The teacher's assessment records",
+                    "The school's Special Education Plan"
+                ],
+                correct: 1,
+                explanation: "Accommodations required for assessment and evaluation are documented in the student's Individual Education Plan (IEP). These accommodations do not alter the provincial curriculum expectations.",
+                source: "Growing Success, Special Education"
+            },
+            {
+                question: "What is the difference between accommodations and modifications?",
+                options: [
+                    "Accommodations are temporary; modifications are permanent",
+                    "Accommodations change expectations; modifications provide support",
+                    "Accommodations provide support; modifications change expectations",
+                    "Accommodations are for learning disabilities; modifications are for physical disabilities"
+                ],
+                correct: 2,
+                explanation: "Accommodations are supports that help students access curriculum without changing the expectations (e.g., extra time, assistive technology). Modifications alter the curriculum expectations themselves.",
+                source: "Growing Success, Special Education"
+            },
+            {
+                question: "Which is NOT a purpose of the Achievement Chart according to Growing Success?",
+                options: [
+                    "To guide the development of assessment tasks",
+                    "To help teachers plan instruction",
+                    "To provide a common framework across all subjects",
+                    "To establish criteria for evaluating student learning"
+                ],
+                correct: 2,
+                explanation: "The Achievement Chart is used to guide assessment development, plan instruction, and establish evaluation criteria. While it provides consistency, its purpose is not specifically to create a common framework across all subjects - each subject has its own Achievement Chart.",
+                source: "Growing Success, p. 16"
+            },
+            {
+                question: "According to Growing Success, assessment as learning refers to:",
+                options: [
+                    "Teacher assessment that informs learning plans",
+                    "Student self-assessment and reflection on their own learning",
+                    "Peer assessment activities in the classroom",
+                    "Assessment through performance tasks"
+                ],
+                correct: 1,
+                explanation: "Assessment as learning actively involves students in their own learning through self-assessment, reflection, and monitoring their own progress toward learning goals.",
+                source: "Growing Success, p. 32"
+            },
+            {
+                question: "When should learning skills and work habits be separated from academic achievement?",
+                options: [
+                    "Only when a student is struggling academically",
+                    "Only for students with special needs",
+                    "Always - they must be assessed and reported separately",
+                    "At the teacher's discretion"
+                ],
+                correct: 2,
+                explanation: "Growing Success requires that learning skills and work habits be assessed and reported separately from academic achievement. Students cannot have grades lowered due to learning skills.",
+                source: "Growing Success, p. 10"
+            },
+            {
+                question: "What percentage range corresponds to Level 4 achievement?",
+                options: [
+                    "70-79%",
+                    "80-89%",
+                    "80-100%",
+                    "90-100%"
+                ],
+                correct: 2,
+                explanation: "Level 4 corresponds to achievement in the 80-100% range. It represents achievement that surpasses the provincial standard (Level 3).",
+                source: "Growing Success, Performance Standards"
+            },
+            {
+                question: "According to Growing Success, which best describes 'fairness' in assessment?",
+                options: [
+                    "Treating all students identically in all situations",
+                    "Ensuring equity by addressing individual student needs",
+                    "Providing the same assessment tasks to everyone",
+                    "Allocating equal time for all assessment activities"
+                ],
+                correct: 1,
+                explanation: "Fairness does not mean sameness. Fair assessment is equitable and addresses individual student needs, learning styles, and preferences while maintaining consistent standards.",
+                source: "Growing Success, Fundamental Principles"
+            },
+            {
+                question: "What is the recommended balance for determining a student's final grade?",
+                options: [
+                    "Weight formative and summative assessments equally",
+                    "Emphasize most recent evidence of achievement",
+                    "Calculate the mathematical average of all scores",
+                    "Give greater weight to summative assessments"
+                ],
+                correct: 1,
+                explanation: "Teachers should consider the most recent evidence of student achievement when determining grades, as it best reflects the student's current level of achievement of curriculum expectations.",
+                source: "Growing Success, Determining Grades"
+            },
+            {
+                question: "Which learning skill involves setting goals and monitoring progress?",
+                options: [
+                    "Responsibility",
+                    "Organization",
+                    "Self-Regulation",
+                    "Initiative"
+                ],
+                correct: 2,
+                explanation: "Self-Regulation involves setting goals, monitoring progress toward achieving goals, and making necessary adjustments. It includes perseverance and managing one's own behavior.",
+                source: "Growing Success, p. 11"
+            },
+            {
+                question: "According to Growing Success, what should guide teachers' professional judgment in assessment?",
+                options: [
+                    "Intuition developed through teaching experience",
+                    "Provincial curriculum expectations and achievement standards",
+                    "Consistency with grade-level colleagues",
+                    "Alignment with standardized test formats"
+                ],
+                correct: 1,
+                explanation: "Teachers' professional judgment should be guided by curriculum expectations and provincial achievement standards (the Achievement Chart), ensuring consistent and fair evaluation.",
+                source: "Growing Success, Professional Judgment"
+            },
+            {
+                question: "What role does descriptive feedback play in assessment?",
+                options: [
+                    "It provides justification for grades",
+                    "It guides students toward improvement",
+                    "It satisfies reporting requirements",
+                    "It documents teacher observations"
+                ],
+                correct: 1,
+                explanation: "Descriptive feedback is essential for improving student learning. It provides students with clear information about their strengths and areas for growth, guiding them toward improvement.",
+                source: "Growing Success, Feedback"
+            },
+            {
+                question: "Which is an example of assessment for learning (formative assessment)?",
+                options: [
+                    "Final exam at end of semester",
+                    "Mid-term performance task",
+                    "Exit card at end of lesson",
+                    "End-of-unit test"
+                ],
+                correct: 2,
+                explanation: "An exit card is formative assessment - it occurs during learning, provides immediate feedback to teacher and students, and helps guide further instruction.",
+                source: "Growing Success, Formative Assessment"
+            },
+            {
+                question: "According to Growing Success, students with modified expectations should:",
+                options: [
+                    "Receive percentage grades within the same scale",
+                    "Have this noted on their report card",
+                    "Be evaluated separately from the class",
+                    "Receive narrative reports instead of grades"
+                ],
+                correct: 1,
+                explanation: "When students are working on modified expectations, this must be clearly indicated on the report card (usually with an asterisk and explanation) so parents understand the basis for evaluation.",
+                source: "Growing Success, Special Education"
+            },
+            {
+                question: "The Thinking category of the Achievement Chart includes:",
+                options: [
+                    "Recall and recognition of facts",
+                    "Critical and creative thinking processes",
+                    "Oral and written communication skills",
+                    "Transfer of knowledge to new contexts"
+                ],
+                correct: 1,
+                explanation: "The Thinking category focuses on critical and creative thinking processes, including planning, processing, and producing. It assesses how students think, not just what they know.",
+                source: "Growing Success, Achievement Chart"
+            },
+            {
+                question: "What is the primary purpose of diagnostic assessment?",
+                options: [
+                    "To evaluate program effectiveness",
+                    "To assess readiness and prior knowledge before teaching",
+                    "To identify students who need special education",
+                    "To measure growth over time"
+                ],
+                correct: 1,
+                explanation: "Diagnostic assessment determines students' readiness to learn new content and identifies their prior knowledge and skills, helping teachers plan appropriate instruction.",
+                source: "Growing Success, p. 31"
+            },
+            {
+                question: "According to Growing Success, evidence of student learning should be:",
+                options: [
+                    "Primarily gathered through written assessments",
+                    "Collected in a variety of ways over time",
+                    "Focused on summative performance tasks",
+                    "Based on daily homework completion"
+                ],
+                correct: 1,
+                explanation: "Evidence should be gathered through multiple methods and over time to provide a comprehensive picture of student achievement. This includes observations, conversations, and student products.",
+                source: "Growing Success, Gathering Evidence"
+            },
+            {
+                question: "Which statement about learning skills and academic achievement is correct?",
+                options: [
+                    "Learning skills should influence academic grades when appropriate",
+                    "Both should be combined in a single grade",
+                    "Learning skills must be evaluated separately from achievement",
+                    "Learning skills are reported only when concerns arise"
+                ],
+                correct: 2,
+                explanation: "Learning skills and work habits must be assessed and reported separately from academic achievement. A student's grade cannot be lowered because of late work or poor behavior.",
+                source: "Growing Success, p. 10"
+            },
+            {
+                question: "What is the purpose of success criteria in assessment?",
+                options: [
+                    "To compare students to each other",
+                    "To make expectations clear to students",
+                    "To reduce teacher workload",
+                    "To satisfy provincial requirements only"
+                ],
+                correct: 1,
+                explanation: "Success criteria describe what success looks like for a particular learning goal. They make expectations transparent and help students understand what they need to demonstrate.",
+                source: "Growing Success, Success Criteria"
+            },
+            {
+                question: "According to Growing Success, which is true about late assignments?",
+                options: [
+                    "They should automatically receive a zero",
+                    "Marks should be deducted for lateness",
+                    "Teachers should support students while maintaining responsibility",
+                    "They should not be accepted"
+                ],
+                correct: 2,
+                explanation: "Teachers should work with students to determine why work is late and help them complete it, while also teaching responsibility. Deducting marks for lateness is not aligned with Growing Success principles.",
+                source: "Growing Success, Late and Missed Assignments"
+            },
+            {
+                question: "The Achievement Chart is organized by:",
+                options: [
+                    "Subject areas only",
+                    "Four categories and four levels",
+                    "Six learning skills",
+                    "Grade levels and strands"
+                ],
+                correct: 1,
+                explanation: "The Achievement Chart has four categories (Knowledge/Understanding, Thinking, Communication, Application) and four levels of achievement (Level 1-4), providing a consistent framework across subjects.",
+                source: "Growing Success, Achievement Chart"
+            },
+            {
+                question: "Which best describes Level 1 performance?",
+                options: [
+                    "Failure to meet expectations",
+                    "Achievement below the provincial standard",
+                    "Achievement at the provincial standard",
+                    "Achievement above the provincial standard"
+                ],
+                correct: 1,
+                explanation: "Level 1 represents achievement below the provincial standard but still demonstrates some achievement of curriculum expectations. Below 50% indicates the student has not met expectations.",
+                source: "Growing Success, Performance Standards"
+            },
+            {
+                question: "According to Growing Success, professional learning communities help teachers:",
+                options: [
+                    "Work in isolation more effectively",
+                    "Develop consistent assessment practices",
+                    "Reduce workload by sharing tests",
+                    "Implement standardized teaching methods"
+                ],
+                correct: 1,
+                explanation: "Professional learning communities allow teachers to collaborate, share expertise, and develop more consistent and effective assessment and evaluation practices.",
+                source: "Growing Success, Professional Learning"
+            },
+            {
+                question: "What should be the relationship between assessment and instruction?",
+                options: [
+                    "They are separate processes",
+                    "Assessment only occurs after instruction",
+                    "They are integrated and ongoing",
+                    "Instruction is more important than assessment"
+                ],
+                correct: 2,
+                explanation: "Assessment and instruction should be integrated and ongoing. Effective assessment informs instruction, and instruction provides opportunities for assessment.",
+                source: "Growing Success, Integration"
+            },
+            {
+                question: "According to Growing Success, student self-assessment helps students:",
+                options: [
+                    "Replace teacher assessment",
+                    "Become independent learners",
+                    "Determine their own grades",
+                    "Avoid teacher feedback"
+                ],
+                correct: 1,
+                explanation: "Self-assessment is a critical component of assessment as learning. It helps students develop metacognitive skills, take ownership of their learning, and become independent, lifelong learners.",
+                source: "Growing Success, Assessment as Learning"
+            },
+            {
+                question: "Which factor should NOT influence a student's achievement grade?",
+                options: [
+                    "Quality of work submitted",
+                    "Demonstration of curriculum expectations",
+                    "Attendance and punctuality",
+                    "Performance on assessments"
+                ],
+                correct: 2,
+                explanation: "Achievement grades must reflect only academic achievement of curriculum expectations. Factors like attendance, effort, and behavior should not affect academic grades (though they may be reflected in learning skills).",
+                source: "Growing Success, Grading Principles"
+            },
+            {
+                question: "The Communication category of the Achievement Chart assesses:",
+                options: [
+                    "Oral communication only",
+                    "Written communication only",
+                    "Expression and organization of ideas in various forms",
+                    "Technology skills"
+                ],
+                correct: 2,
+                explanation: "The Communication category assesses how students express and organize ideas and information using various forms (oral, written, visual, media) and conventions appropriate to the subject.",
+                source: "Growing Success, Achievement Chart"
+            },
+            {
+                question: "What is triangulation in assessment?",
+                options: [
+                    "Using three teachers to mark student work",
+                    "Gathering evidence through observations, conversations, and products",
+                    "Testing students three times per term",
+                    "Dividing assessment into three categories"
+                ],
+                correct: 1,
+                explanation: "Triangulation involves gathering evidence of student learning through three methods: observations, conversations with students, and student products. This provides a more complete picture of achievement.",
+                source: "Growing Success, Evidence Gathering"
+            },
+            {
+                question: "According to Growing Success, which student demonstrates Initiative?",
+                options: [
+                    "A student who completes homework on time",
+                    "A student who looks for and acts on new ideas",
+                    "A student who works well in groups",
+                    "A student who follows the class rules"
+                ],
+                correct: 1,
+                explanation: "Initiative involves looking for and acting on new ideas and opportunities for learning, demonstrating curiosity, and approaching new tasks with a positive attitude.",
+                source: "Growing Success, p. 11"
+            },
+
+            // Learning for All Questions (40 questions)
+            {
+                question: "According to Learning for All, what does Universal Design for Learning (UDL) enable educators to do?",
+                options: [
+                    "Develop individualized programs more efficiently",
+                    "Design instruction that is accessible to all students from the start",
+                    "Identify students who need special education services",
+                    "Differentiate instruction after initial assessment"
+                ],
+                correct: 1,
+                explanation: "UDL is about designing instruction from the beginning that is flexible and inclusive for all learners, eliminating the need for most individual adaptations. It's proactive rather than reactive.",
+                source: "Learning for All, UDL Principles"
+            },
+            {
+                question: "Learning for All identifies how many tiers in the tiered approach to instruction?",
+                options: [
+                    "Two tiers",
+                    "Three tiers",
+                    "Four tiers",
+                    "Five tiers"
+                ],
+                correct: 1,
+                explanation: "The tiered approach has three tiers: Tier 1 (high-quality instruction for all students), Tier 2 (targeted interventions for some students), and Tier 3 (intensive, individualized interventions for a few students).",
+                source: "Learning for All, Tiered Approach"
+            },
+            {
+                question: "Which principle is NOT part of Universal Design for Learning?",
+                options: [
+                    "Multiple means of representation",
+                    "Multiple means of action and expression",
+                    "Multiple means of engagement",
+                    "Multiple means of assessment"
+                ],
+                correct: 3,
+                explanation: "UDL is based on three principles: multiple means of representation (the 'what' of learning), multiple means of action and expression (the 'how' of learning), and multiple means of engagement (the 'why' of learning).",
+                source: "Learning for All, UDL Framework"
+            },
+            {
+                question: "According to Learning for All, differentiated instruction involves:",
+                options: [
+                    "Grouping students by ability level",
+                    "Adjusting content, process, product, or learning environment",
+                    "Providing different curriculum for different students",
+                    "Using multiple textbooks at different reading levels"
+                ],
+                correct: 1,
+                explanation: "Differentiated instruction involves adjusting what students learn (content), how they learn it (process), how they demonstrate learning (product), or the learning environment to meet diverse needs while maintaining high expectations.",
+                source: "Learning for All, Differentiated Instruction"
+            },
+            {
+                question: "What does 'assessment for learning' emphasize according to Learning for All?",
+                options: [
+                    "Accurate grading for report cards",
+                    "Ongoing feedback to improve learning",
+                    "Comparing student progress over time",
+                    "Determining readiness for the next grade"
+                ],
+                correct: 1,
+                explanation: "Assessment for learning (formative assessment) provides ongoing, descriptive feedback that helps students improve their learning and helps teachers adjust instruction.",
+                source: "Learning for All, Assessment"
+            },
+            {
+                question: "According to Learning for All, which strategy facilitates learning through various opportunities focused on a particular theme?",
+                options: [
+                    "Explicit instruction",
+                    "Project-based learning",
+                    "Guided reading",
+                    "Think-pair-share"
+                ],
+                correct: 1,
+                explanation: "Project-based learning allows students to explore a topic or theme through various activities and opportunities, promoting deeper understanding and engagement.",
+                source: "Learning for All, Instructional Strategies"
+            },
+            {
+                question: "The combination of UDL and differentiated instruction enables educators to:",
+                options: [
+                    "Minimize planning time by using one approach for all",
+                    "Respond effectively to the strengths and needs of all students",
+                    "Focus intervention resources on struggling students only",
+                    "Eliminate the need for special education services"
+                ],
+                correct: 1,
+                explanation: "Together, UDL and differentiated instruction create a comprehensive approach that allows teachers to respond effectively to diverse student strengths and needs while maintaining high expectations for all.",
+                source: "Learning for All, p. 7-12"
+            },
+            {
+                question: "According to Learning for All, what is the purpose of a student profile?",
+                options: [
+                    "To categorize students into instructional groups",
+                    "To understand individual student strengths and needs",
+                    "To predict future academic performance",
+                    "To communicate concerns to parents"
+                ],
+                correct: 1,
+                explanation: "Student profiles help teachers understand each student's unique strengths, needs, interests, and learning preferences, enabling more responsive and effective instruction.",
+                source: "Learning for All, Student Profiles"
+            },
+            {
+                question: "Which is an example of providing multiple means of representation?",
+                options: [
+                    "Presenting information through text, audio, and visual formats",
+                    "Allowing students to choose their work partners",
+                    "Offering choices in how to demonstrate learning",
+                    "Using flexible seating arrangements"
+                ],
+                correct: 0,
+                explanation: "Multiple means of representation involves presenting information in different formats (visual, auditory, tactile) so all students can access the content in ways that work for them.",
+                source: "Learning for All, UDL"
+            },
+            {
+                question: "What is Tier 1 in the tiered approach to intervention?",
+                options: [
+                    "Remedial support for struggling students",
+                    "High-quality classroom instruction for all students",
+                    "Specialized instruction for students with IEPs",
+                    "Enrichment programming for advanced learners"
+                ],
+                correct: 1,
+                explanation: "Tier 1 represents high-quality, evidence-based classroom instruction that is effective for most students (approximately 80%). It's the foundation of the tiered approach.",
+                source: "Learning for All, Tiered Approach"
+            },
+            {
+                question: "According to Learning for All, which practice is most helpful when differentiating instruction?",
+                options: [
+                    "Using standardized assessment data",
+                    "Knowing your students well",
+                    "Following the textbook sequence closely",
+                    "Maintaining consistent groupings throughout the year"
+                ],
+                correct: 1,
+                explanation: "Knowing your students - their strengths, needs, interests, and learning preferences - is essential for effective differentiated instruction. It informs all planning and instructional decisions.",
+                source: "Learning for All, Differentiation"
+            },
+            {
+                question: "What type of instruction is Tier 2 intervention?",
+                options: [
+                    "Universal design for all students",
+                    "Targeted small-group instruction",
+                    "Individualized one-on-one support",
+                    "Remedial pull-out programming"
+                ],
+                correct: 1,
+                explanation: "Tier 2 provides targeted interventions for students who need additional support beyond Tier 1. It typically involves small-group instruction focused on specific skills.",
+                source: "Learning for All, Tiered Approach"
+            },
+            {
+                question: "Which is NOT a component of effective differentiated instruction according to Learning for All?",
+                options: [
+                    "Flexible grouping strategies",
+                    "Ongoing assessment and adjustment",
+                    "Homogeneous ability grouping",
+                    "Varied instructional approaches"
+                ],
+                correct: 2,
+                explanation: "Effective differentiation uses flexible grouping that changes based on the task, learning goals, and student needs. Fixed ability grouping contradicts differentiation principles.",
+                source: "Learning for All, Differentiation"
+            },
+            {
+                question: "According to Learning for All, what is the role of assistive technology?",
+                options: [
+                    "To compensate for lack of instructional quality",
+                    "To support student access and participation",
+                    "To be used exclusively by students with identified disabilities",
+                    "To simplify curriculum for struggling students"
+                ],
+                correct: 1,
+                explanation: "Assistive technology removes barriers and supports students in accessing curriculum, demonstrating learning, and participating fully. It enables rather than replaces learning.",
+                source: "Learning for All, Assistive Technology"
+            },
+            {
+                question: "Multiple means of action and expression allows students to:",
+                options: [
+                    "Select curriculum expectations to focus on",
+                    "Demonstrate learning in various ways",
+                    "Choose whether to complete assessments",
+                    "Determine their own learning pace"
+                ],
+                correct: 1,
+                explanation: "Multiple means of action and expression is about providing options for how students demonstrate what they know - through writing, speaking, creating, performing, etc.",
+                source: "Learning for All, UDL"
+            },
+            {
+                question: "What is the purpose of a class profile according to Learning for All?",
+                options: [
+                    "To create ability-based instructional groups",
+                    "To understand the overall strengths and needs of the class",
+                    "To identify students requiring special education",
+                    "To compare the class to grade-level benchmarks"
+                ],
+                correct: 1,
+                explanation: "A class profile gives teachers an overview of the collective strengths, needs, interests, and learning profiles of all students in the class, informing planning for the whole group.",
+                source: "Learning for All, Class Profiles"
+            },
+            {
+                question: "According to Learning for All, scaffolding refers to:",
+                options: [
+                    "Structured support built into lesson planning",
+                    "Temporary supports that are gradually removed as students gain competence",
+                    "Permanent accommodations in a student's IEP",
+                    "Strategic grouping arrangements in the classroom"
+                ],
+                correct: 1,
+                explanation: "Scaffolding provides temporary, adjustable supports that help students accomplish tasks they couldn't do independently. As competence grows, supports are gradually removed.",
+                source: "Learning for All, Scaffolding"
+            },
+            {
+                question: "Which strategy is NOT aligned with UDL principles?",
+                options: [
+                    "Providing information in multiple formats",
+                    "Offering choice in how students demonstrate learning",
+                    "Implementing a single instructional approach for consistency",
+                    "Creating flexible learning environments"
+                ],
+                correct: 2,
+                explanation: "UDL is fundamentally about flexibility and options. Using one method for all students contradicts UDL principles of multiple means of representation, action/expression, and engagement.",
+                source: "Learning for All, UDL"
+            },
+            {
+                question: "According to Learning for All, explicit instruction involves:",
+                options: [
+                    "Student-directed inquiry and discovery",
+                    "Direct teaching with modeling, guided practice, and gradual release",
+                    "Independent work with minimal teacher support",
+                    "Teacher-centered lecture and demonstration"
+                ],
+                correct: 1,
+                explanation: "Explicit instruction includes clear explanation and modeling, guided practice with feedback, and gradual release of responsibility as students gain competence.",
+                source: "Learning for All, Instructional Approaches"
+            },
+            {
+                question: "What percentage of students typically needs Tier 2 interventions?",
+                options: [
+                    "5%",
+                    "15-20%",
+                    "30-40%",
+                    "50%"
+                ],
+                correct: 1,
+                explanation: "Approximately 15-20% of students typically need Tier 2 targeted interventions in addition to Tier 1 high-quality classroom instruction.",
+                source: "Learning for All, Tiered Approach"
+            },
+            {
+                question: "According to Learning for All, which is an example of differentiating process?",
+                options: [
+                    "Adjusting the reading level of materials",
+                    "Providing different ways to practice or explore concepts",
+                    "Allowing students to choose their final product format",
+                    "Organizing the classroom with flexible seating"
+                ],
+                correct: 1,
+                explanation: "Differentiating process means providing different ways for students to practice, explore, or make sense of content - such as using manipulatives, technology, collaborative work, or independent study.",
+                source: "Learning for All, Differentiation"
+            },
+            {
+                question: "Multiple means of engagement addresses:",
+                options: [
+                    "The content and format of information",
+                    "The methods students use to express learning",
+                    "Student motivation and sustained interest",
+                    "The physical learning environment"
+                ],
+                correct: 2,
+                explanation: "Multiple means of engagement focuses on the 'why' of learning - motivating students and sustaining their interest by offering choices, relevance, and appropriate challenges.",
+                source: "Learning for All, UDL"
+            },
+            {
+                question: "According to Learning for All, co-teaching involves:",
+                options: [
+                    "A classroom teacher and educational assistant working together",
+                    "Two teachers sharing planning and instruction responsibilities",
+                    "Teachers alternating responsibility for the same class",
+                    "One teacher leading while another provides support"
+                ],
+                correct: 1,
+                explanation: "Effective co-teaching involves two or more educators sharing responsibility for planning, instructing, and assessing a group of students, using their combined expertise.",
+                source: "Learning for All, Collaborative Practices"
+            },
+            {
+                question: "What is the purpose of learning goals according to Learning for All?",
+                options: [
+                    "To post on the wall for administrators",
+                    "To make learning intentions clear to students",
+                    "To replace curriculum expectations",
+                    "To determine final grades"
+                ],
+                correct: 1,
+                explanation: "Learning goals clearly articulate what students are learning and why, making the learning visible and helping students understand the purpose and direction of their learning.",
+                source: "Learning for All, Learning Goals"
+            },
+            {
+                question: "Which best describes Tier 3 interventions?",
+                options: [
+                    "Classroom instruction for all students",
+                    "Small group targeted support",
+                    "Intensive individualized interventions",
+                    "Independent practice"
+                ],
+                correct: 2,
+                explanation: "Tier 3 provides intensive, individualized interventions for the small percentage of students (approximately 5%) who need the most significant support beyond Tiers 1 and 2.",
+                source: "Learning for All, Tiered Approach"
+            },
+            {
+                question: "According to Learning for All, which is a key principle of differentiation?",
+                options: [
+                    "All students learn the same way",
+                    "Teachers should treat all students identically",
+                    "Respectful tasks for all students at appropriate challenge levels",
+                    "Expectations should be lowered for struggling students"
+                ],
+                correct: 2,
+                explanation: "Differentiation ensures all students engage in respectful, meaningful tasks at appropriate levels of challenge. This maintains high expectations while addressing individual needs.",
+                source: "Learning for All, Differentiation Principles"
+            },
+            {
+                question: "What is the primary difference between accommodations and modifications?",
+                options: [
+                    "Accommodations are for physical disabilities only",
+                    "Modifications change curriculum expectations; accommodations do not",
+                    "There is no difference",
+                    "Modifications are easier to implement"
+                ],
+                correct: 1,
+                explanation: "Accommodations provide supports to access curriculum without changing expectations (e.g., extra time, assistive technology). Modifications alter the curriculum expectations themselves.",
+                source: "Learning for All, Accommodations and Modifications"
+            },
+            {
+                question: "According to Learning for All, descriptive feedback should:",
+                options: [
+                    "Focus only on what students did wrong",
+                    "Be specific, timely, and related to learning goals",
+                    "Always include a grade",
+                    "Be given only once per term"
+                ],
+                correct: 1,
+                explanation: "Effective descriptive feedback is specific to learning goals, timely enough to be useful, and helps students understand what they're doing well and how to improve.",
+                source: "Learning for All, Feedback"
+            },
+            {
+                question: "Which instructional strategy supports students in making connections between prior knowledge and new learning?",
+                options: [
+                    "Rote memorization",
+                    "Activating prior knowledge",
+                    "Independent practice only",
+                    "Competitive activities"
+                ],
+                correct: 1,
+                explanation: "Activating prior knowledge helps students connect what they already know to new learning, making the new information more meaningful and easier to understand and remember.",
+                source: "Learning for All, Instructional Strategies"
+            },
+            {
+                question: "According to Learning for All, flexible grouping means:",
+                options: [
+                    "Keeping students in the same groups all year",
+                    "Grouping students randomly",
+                    "Changing groups based on task, learning goals, and student needs",
+                    "Never using groups"
+                ],
+                correct: 2,
+                explanation: "Flexible grouping involves changing group composition based on the learning activity, goals, and student needs. Students work in various groupings rather than fixed groups.",
+                source: "Learning for All, Grouping Strategies"
+            },
+            {
+                question: "What is the purpose of success criteria?",
+                options: [
+                    "To compare students to each other",
+                    "To describe what success looks like for a learning goal",
+                    "To determine student behavior expectations",
+                    "To set grading rubrics only"
+                ],
+                correct: 1,
+                explanation: "Success criteria make it clear what students need to demonstrate to show they've achieved a learning goal. They help students self-assess and understand expectations.",
+                source: "Learning for All, Success Criteria"
+            },
+            {
+                question: "According to Learning for All, inquiry-based learning:",
+                options: [
+                    "Involves students actively investigating questions and problems",
+                    "Requires students to work alone always",
+                    "Replaces all other forms of instruction",
+                    "Is only for high-achieving students"
+                ],
+                correct: 0,
+                explanation: "Inquiry-based learning engages students in actively investigating questions, problems, or scenarios, developing critical thinking skills and deeper understanding through exploration.",
+                source: "Learning for All, Inquiry-Based Learning"
+            },
+            {
+                question: "Which is an example of differentiating content?",
+                options: [
+                    "Using flexible seating",
+                    "Adjusting the complexity or depth of material",
+                    "Allowing different ways to demonstrate learning",
+                    "Changing group configurations"
+                ],
+                correct: 1,
+                explanation: "Differentiating content involves adjusting what students learn - the complexity, depth, or breadth of material - to match student readiness while addressing the same overall learning goals.",
+                source: "Learning for All, Differentiation"
+            },
+            {
+                question: "According to Learning for All, what is metacognition?",
+                options: [
+                    "Learning about metals",
+                    "Thinking about one's own thinking and learning",
+                    "Memorizing facts",
+                    "Following teacher directions"
+                ],
+                correct: 1,
+                explanation: "Metacognition is awareness and understanding of one's own thought processes and learning. It involves planning, monitoring, and evaluating one's own learning strategies.",
+                source: "Learning for All, Metacognition"
+            },
+            {
+                question: "Which is NOT a key component of UDL?",
+                options: [
+                    "Anticipating student diversity from the start",
+                    "Building flexibility into curriculum design",
+                    "Creating one-size-fits-all instruction",
+                    "Providing multiple pathways to learning"
+                ],
+                correct: 2,
+                explanation: "UDL is fundamentally about recognizing diversity and building flexibility into curriculum design from the beginning. One-size-fits-all approaches contradict UDL principles.",
+                source: "Learning for All, UDL"
+            },
+            {
+                question: "According to Learning for All, when should interventions begin?",
+                options: [
+                    "After students have failed",
+                    "As soon as difficulties are noticed",
+                    "Only after formal assessment",
+                    "When parents request it"
+                ],
+                correct: 1,
+                explanation: "Early intervention is crucial. Teachers should provide additional support as soon as students show difficulty, rather than waiting for formal identification or failure.",
+                source: "Learning for All, Early Intervention"
+            },
+            {
+                question: "What is the relationship between UDL and differentiated instruction?",
+                options: [
+                    "They are the same thing",
+                    "UDL is proactive design; differentiation is responsive adjustment",
+                    "They are completely unrelated",
+                    "UDL replaces the need for differentiation"
+                ],
+                correct: 1,
+                explanation: "UDL involves proactive, flexible curriculum design from the start, while differentiation involves responsive adjustments during instruction. Together they create comprehensive support for all learners.",
+                source: "Learning for All, UDL and Differentiation"
+            },
+            {
+                question: "According to Learning for All, what is the purpose of ongoing assessment?",
+                options: [
+                    "To rank students",
+                    "To inform and adjust instruction",
+                    "To determine final grades only",
+                    "To satisfy administrative requirements"
+                ],
+                correct: 1,
+                explanation: "Ongoing assessment provides information to help teachers adjust instruction and provide feedback, ensuring teaching is responsive to student needs and progress.",
+                source: "Learning for All, Assessment"
+            },
+            {
+                question: "Which best describes problem-based learning according to Learning for All?",
+                options: [
+                    "Students work on real-world problems or scenarios",
+                    "Students solve math word problems",
+                    "Teachers lecture about problems",
+                    "Students identify their behavior problems"
+                ],
+                correct: 0,
+                explanation: "Problem-based learning engages students in exploring and solving real-world, complex problems, developing critical thinking and application skills in authentic contexts.",
+                source: "Learning for All, Instructional Approaches"
+            },
+
+            // Ontario Math Curriculum Questions (40 questions)
+            {
+                question: "Which is NOT one of the Mathematical Processes in the Ontario Math Curriculum?",
+                options: [
+                    "Communicating",
+                    "Representing",
+                    "Computing",
+                    "Connecting"
+                ],
+                correct: 2,
+                explanation: "The Mathematical Processes are: Problem Solving, Reasoning and Proving, Reflecting, Selecting Tools and Computational Strategies, Connecting, Representing, and Communicating. Computing is a skill, not a process.",
+                source: "Ontario Math Curriculum, Mathematical Processes"
+            },
+            {
+                question: "How many strands are in the Ontario Elementary Mathematics Curriculum (2020)?",
+                options: [
+                    "Four",
+                    "Five",
+                    "Six",
+                    "Seven"
+                ],
+                correct: 2,
+                explanation: "The 2020 curriculum has six strands: A) Social-Emotional Learning (SEL) Skills in Mathematics and the Mathematical Processes, B) Number, C) Algebra, D) Data, E) Spatial Sense, and F) Financial Literacy.",
+                source: "Ontario Math Curriculum 2020, Strands"
+            },
+            {
+                question: "Strand A of the Ontario Math Curriculum focuses on:",
+                options: [
+                    "Number sense and numeration",
+                    "Social-emotional learning skills and mathematical processes",
+                    "Algebraic thinking and patterns",
+                    "Assessment and evaluation"
+                ],
+                correct: 1,
+                explanation: "Strand A is unique to the 2020 curriculum and focuses on Social-Emotional Learning (SEL) Skills in Mathematics and the Mathematical Processes, recognizing that these skills support all mathematical learning.",
+                source: "Ontario Math Curriculum 2020, Strand A"
+            },
+            {
+                question: "Which Mathematical Process is described as central to doing mathematics?",
+                options: [
+                    "Communicating",
+                    "Representing",
+                    "Problem Solving",
+                    "Selecting Tools and Computational Strategies"
+                ],
+                correct: 2,
+                explanation: "Problem Solving is described as central to doing mathematics. Students learn both by solving problems and through problem solving, making it the foundation of effective mathematics programs.",
+                source: "Ontario Math Curriculum, Mathematical Processes"
+            },
+            {
+                question: "What new expectation was added across all grades in the 2020 curriculum?",
+                options: [
+                    "Mental math strategies",
+                    "Coding",
+                    "Problem solving",
+                    "Mathematical communication"
+                ],
+                correct: 1,
+                explanation: "Coding was introduced across all grades in the 2020 curriculum, helping students develop computational thinking and problem-solving skills while connecting to algebraic concepts.",
+                source: "Ontario Math Curriculum 2020, Coding"
+            },
+            {
+                question: "According to the Ontario Math Curriculum, mathematical modeling is:",
+                options: [
+                    "Creating concrete representations of concepts",
+                    "An iterative process to represent and analyze real-world situations",
+                    "Demonstrating procedures step-by-step",
+                    "Using manipulatives to build understanding"
+                ],
+                correct: 1,
+                explanation: "Mathematical modeling is an iterative process where students represent, analyze, make predictions, and provide insights into real-world situations using mathematics.",
+                source: "Ontario Math Curriculum, Mathematical Modeling"
+            },
+            {
+                question: "The Data strand in the 2020 curriculum includes:",
+                options: [
+                    "Data management and statistics only",
+                    "Data literacy and probability",
+                    "Graphing and chart interpretation only",
+                    "Technology applications in mathematics"
+                ],
+                correct: 1,
+                explanation: "The Data strand encompasses both data literacy (managing, analyzing, and using data) and probability (understanding likelihood and chance), reflecting the importance of both in modern society.",
+                source: "Ontario Math Curriculum 2020, Strand D"
+            },
+            {
+                question: "Which SEL skill involves students seeing themselves as capable math learners?",
+                options: [
+                    "Identify and manage emotions related to learning",
+                    "Recognize and manage sources of stress",
+                    "Develop self-awareness and sense of identity as a learner",
+                    "Build positive relationships with peers"
+                ],
+                correct: 2,
+                explanation: "Developing self-awareness and sense of identity includes seeing oneself as a capable math learner and strengthening ownership of learning as part of one's emerging identity.",
+                source: "Ontario Math Curriculum 2020, Strand A"
+            },
+            {
+                question: "Financial Literacy was introduced as a separate strand starting in:",
+                options: [
+                    "2005",
+                    "2010",
+                    "2015",
+                    "2020"
+                ],
+                correct: 3,
+                explanation: "Financial Literacy became its own strand (Strand F) in the 2020 curriculum, recognizing the importance of students developing financial literacy skills for life.",
+                source: "Ontario Math Curriculum 2020"
+            },
+            {
+                question: "The mathematical process of Connecting involves:",
+                options: [
+                    "Using technology effectively in mathematics",
+                    "Making connections within mathematics, to other subjects, and to real world",
+                    "Collaborating with peers on mathematical tasks",
+                    "Building on prior knowledge from previous grades"
+                ],
+                correct: 1,
+                explanation: "Connecting involves making connections within mathematics (between strands and concepts), to other subject areas, and to students' everyday lives and the real world.",
+                source: "Ontario Math Curriculum, Connecting"
+            },
+            {
+                question: "Which is NOT one of the six SEL skills identified in Strand A?",
+                options: [
+                    "Identify and manage emotions",
+                    "Develop self-awareness and sense of identity",
+                    "Demonstrate fluency with basic facts",
+                    "Think critically and creatively"
+                ],
+                correct: 2,
+                explanation: "The six SEL skills are: identify and manage emotions, recognize stress sources, maintain positive motivation and perseverance, build relationships, develop self-awareness, and think critically and creatively. Fluency with facts is a content skill, not an SEL skill.",
+                source: "Ontario Math Curriculum 2020, Strand A"
+            },
+            {
+                question: "According to the Ontario Math Curriculum, what is the role of technology?",
+                options: [
+                    "To increase computational efficiency and accuracy",
+                    "To support learning and doing mathematics",
+                    "To prepare students for standardized assessments",
+                    "To reduce instructional time on basic skills"
+                ],
+                correct: 1,
+                explanation: "Technology should be used to support learning and doing mathematics - for exploration, visualization, computation, and investigation - not to replace conceptual understanding or basic skills.",
+                source: "Ontario Math Curriculum, Technology"
+            },
+            {
+                question: "The Spatial Sense strand includes:",
+                options: [
+                    "Geometric reasoning only",
+                    "Geometry and measurement",
+                    "Measurement and data management",
+                    "Two-dimensional and three-dimensional geometry"
+                ],
+                correct: 1,
+                explanation: "Spatial Sense (Strand E) encompasses both geometric properties and relationships, and measurement concepts, recognizing how these areas support each other.",
+                source: "Ontario Math Curriculum 2020, Strand E"
+            },
+            {
+                question: "Which Mathematical Process involves explaining mathematical thinking orally, visually, or in writing?",
+                options: [
+                    "Reflecting",
+                    "Reasoning and Proving",
+                    "Communicating",
+                    "Representing"
+                ],
+                correct: 2,
+                explanation: "Communicating involves expressing mathematical ideas and understanding orally, visually, in writing, or through other means, using appropriate mathematical language and conventions.",
+                source: "Ontario Math Curriculum, Communicating"
+            },
+            {
+                question: "In the 2020 curriculum, which grade first introduces work with integers?",
+                options: [
+                    "Grade 4",
+                    "Grade 5",
+                    "Grade 6",
+                    "Grade 7"
+                ],
+                correct: 2,
+                explanation: "Integers are introduced in Grade 6 in the 2020 curriculum (changed from Grade 7 in the previous curriculum), allowing earlier development of this important number concept.",
+                source: "Ontario Math Curriculum 2020, Number Strand"
+            },
+            {
+                question: "The principle of 'doing mathematics' emphasizes:",
+                options: [
+                    "Memorizing procedures",
+                    "Active engagement in mathematical thinking and problem solving",
+                    "Completing worksheets",
+                    "Following teacher demonstrations"
+                ],
+                correct: 1,
+                explanation: "Doing mathematics means actively engaging in mathematical thinking, reasoning, problem solving, and making sense of mathematical ideas, rather than passively receiving information.",
+                source: "Ontario Math Curriculum, Principles"
+            },
+            {
+                question: "Which Mathematical Process involves selecting appropriate tools and strategies for computation?",
+                options: [
+                    "Representing",
+                    "Connecting",
+                    "Selecting Tools and Computational Strategies",
+                    "Communicating"
+                ],
+                correct: 2,
+                explanation: "This process involves choosing appropriate tools (manipulatives, technology, mental math) and computational strategies based on the context and nature of the problem.",
+                source: "Ontario Math Curriculum, Mathematical Processes"
+            },
+            {
+                question: "According to the curriculum, what is number sense?",
+                options: [
+                    "Memorizing number facts",
+                    "The ability to flexibly relate numbers and operations",
+                    "Doing calculations quickly",
+                    "Knowing multiplication tables"
+                ],
+                correct: 1,
+                explanation: "Number sense is the ability to flexibly relate numbers, understand their magnitude and relationships, and make sense of calculations and their reasonableness.",
+                source: "Ontario Math Curriculum, Number Sense"
+            },
+            {
+                question: "The Algebra strand in elementary grades includes:",
+                options: [
+                    "Only solving equations",
+                    "Patterns, relationships, variables, expressions, and coding",
+                    "Advanced factoring",
+                    "Quadratic equations"
+                ],
+                correct: 1,
+                explanation: "Elementary algebra includes patterns, relationships, variables, expressions, equations, inequalities, coding, and mathematical modeling - building algebraic reasoning progressively.",
+                source: "Ontario Math Curriculum 2020, Strand C"
+            },
+            {
+                question: "What does 'Reasoning and Proving' as a Mathematical Process involve?",
+                options: [
+                    "Following given procedures",
+                    "Developing and testing conjectures and justifying conclusions",
+                    "Memorizing theorems",
+                    "Copying solutions"
+                ],
+                correct: 1,
+                explanation: "Reasoning and Proving involves developing mathematical reasoning, making and testing conjectures, justifying conclusions, and developing logical mathematical arguments.",
+                source: "Ontario Math Curriculum, Reasoning and Proving"
+            },
+            {
+                question: "In the 2020 curriculum, coding is primarily connected to which strand?",
+                options: [
+                    "Number",
+                    "Algebra",
+                    "Data",
+                    "Financial Literacy"
+                ],
+                correct: 1,
+                explanation: "Coding is primarily located in the Algebra strand as it develops algorithmic thinking, patterns, and logical reasoning that connect naturally to algebraic concepts.",
+                source: "Ontario Math Curriculum 2020, Coding"
+            },
+            {
+                question: "The Mathematical Process of Reflecting involves:",
+                options: [
+                    "Looking in a mirror",
+                    "Thinking about what and how one has learned",
+                    "Copying solutions",
+                    "Checking for right answers only"
+                ],
+                correct: 1,
+                explanation: "Reflecting involves thinking about what has been learned, how it was learned, and how learning can be improved - developing metacognitive skills essential for lifelong learning.",
+                source: "Ontario Math Curriculum, Reflecting"
+            },
+            {
+                question: "Which is a key principle underlying the Ontario Math Curriculum?",
+                options: [
+                    "Mathematics is only for some students",
+                    "All students can learn mathematics",
+                    "Mathematics learning is innate and cannot be taught",
+                    "Only computation matters"
+                ],
+                correct: 1,
+                explanation: "A fundamental principle is that all students can learn mathematics when provided with appropriate support, high-quality instruction, and learning environments that foster growth mindset.",
+                source: "Ontario Math Curriculum, Principles"
+            },
+            {
+                question: "What is the purpose of manipulatives and visual representations in math instruction?",
+                options: [
+                    "To keep students busy",
+                    "To support understanding of mathematical concepts",
+                    "Only for primary grades",
+                    "To replace abstract thinking"
+                ],
+                correct: 1,
+                explanation: "Manipulatives and visual representations help students develop conceptual understanding by making abstract ideas concrete and visible, supporting learning at all grade levels.",
+                source: "Ontario Math Curriculum, Tools and Representations"
+            },
+            {
+                question: "The curriculum emphasizes that problem solving should be:",
+                options: [
+                    "Done only after mastering skills",
+                    "The mainstay of mathematics instruction",
+                    "Optional enrichment",
+                    "Only for advanced students"
+                ],
+                correct: 1,
+                explanation: "Problem solving should be the mainstay of mathematics instruction, with students learning both by solving problems and through problem-based learning across all topics.",
+                source: "Ontario Math Curriculum, Problem Solving"
+            },
+            {
+                question: "What does the Representing Mathematical Process involve?",
+                options: [
+                    "Creating and interpreting various mathematical representations",
+                    "Performing for an audience",
+                    "Drawing pictures only",
+                    "Using textbook diagrams"
+                ],
+                correct: 0,
+                explanation: "Representing involves creating, selecting, and using various representations (concrete, pictorial, symbolic, graphical) to model and interpret mathematical ideas and relationships.",
+                source: "Ontario Math Curriculum, Representing"
+            },
+            {
+                question: "According to the curriculum, mental math strategies should be:",
+                options: [
+                    "Avoided in favor of calculators",
+                    "Developed and valued",
+                    "Required for all calculations",
+                    "Only taught in primary grades"
+                ],
+                correct: 1,
+                explanation: "Mental math strategies should be explicitly taught and valued as they develop number sense, flexibility with numbers, and efficient computation skills.",
+                source: "Ontario Math Curriculum, Mental Math"
+            },
+            {
+                question: "The 2020 curriculum introduces which financial literacy concepts in primary grades?",
+                options: [
+                    "Stock market investing",
+                    "Needs and wants, saving, spending",
+                    "Mortgages and loans",
+                    "Retirement planning"
+                ],
+                correct: 1,
+                explanation: "Primary grades focus on foundational concepts like distinguishing needs from wants, understanding the value of money, and beginning concepts of saving and spending.",
+                source: "Ontario Math Curriculum 2020, Financial Literacy"
+            },
+            {
+                question: "What role do mathematical discussions play in learning?",
+                options: [
+                    "They waste instructional time",
+                    "They help students articulate and refine their mathematical thinking",
+                    "They are only for high-achieving students",
+                    "They replace individual work entirely"
+                ],
+                correct: 1,
+                explanation: "Mathematical discussions help students articulate their thinking, consider different approaches, develop reasoning skills, and deepen understanding through collaborative sense-making.",
+                source: "Ontario Math Curriculum, Communication"
+            },
+            {
+                question: "Which is emphasized in the Number strand of the 2020 curriculum?",
+                options: [
+                    "Rote memorization only",
+                    "Conceptual understanding and flexible thinking",
+                    "Speed drills exclusively",
+                    "Calculator dependence"
+                ],
+                correct: 1,
+                explanation: "The curriculum emphasizes developing conceptual understanding of numbers and operations, flexible thinking, number sense, and fluency - not just rote memorization.",
+                source: "Ontario Math Curriculum 2020, Number Strand"
+            },
+            {
+                question: "What is the purpose of learning goals in mathematics instruction?",
+                options: [
+                    "To post on bulletin boards",
+                    "To make learning intentions visible to students",
+                    "To replace curriculum expectations",
+                    "To determine student behavior"
+                ],
+                correct: 1,
+                explanation: "Learning goals articulate what students are learning and why, making the mathematical learning visible and helping students focus their efforts and understand purpose.",
+                source: "Ontario Math Curriculum, Learning Goals"
+            },
+            {
+                question: "The curriculum states that mathematical learning environments should:",
+                options: [
+                    "Be competitive and high-pressure",
+                    "Support risk-taking and value effort",
+                    "Focus only on right answers",
+                    "Emphasize speed over understanding"
+                ],
+                correct: 1,
+                explanation: "Effective mathematics learning environments support risk-taking, value effort and persistence, encourage multiple approaches, and focus on learning from mistakes.",
+                source: "Ontario Math Curriculum, Learning Environment"
+            },
+            {
+                question: "How many SEL skills are connected to the Mathematical Processes in Strand A?",
+                options: [
+                    "Four",
+                    "Five",
+                    "Six",
+                    "Seven"
+                ],
+                correct: 2,
+                explanation: "Strand A identifies six SEL skills that support mathematical learning: managing emotions, recognizing stress, maintaining motivation, building relationships, developing self-awareness, and thinking critically.",
+                source: "Ontario Math Curriculum 2020, Strand A"
+            },
+            {
+                question: "According to the curriculum, computational fluency means:",
+                options: [
+                    "Speed and accuracy only",
+                    "Efficiency, accuracy, and flexibility in computation",
+                    "Using calculators for all operations",
+                    "Memorizing all number facts"
+                ],
+                correct: 1,
+                explanation: "Computational fluency involves efficiency, accuracy, and flexibility - using appropriate strategies, understanding when to use them, and performing computations with confidence.",
+                source: "Ontario Math Curriculum, Fluency"
+            },
+            {
+                question: "The Data strand emphasizes that students should:",
+                options: [
+                    "Only create graphs",
+                    "Collect, organize, analyze data and make informed decisions",
+                    "Memorize graph types",
+                    "Avoid using technology"
+                ],
+                correct: 1,
+                explanation: "Data literacy involves the full process: formulating questions, collecting and organizing data, analyzing and interpreting it, and using it to make informed decisions and arguments.",
+                source: "Ontario Math Curriculum 2020, Data Strand"
+            },
+            {
+                question: "What is the role of mistakes in mathematics learning according to the curriculum?",
+                options: [
+                    "They should be hidden and avoided",
+                    "They are valuable learning opportunities",
+                    "They indicate lack of ability",
+                    "They should be penalized"
+                ],
+                correct: 1,
+                explanation: "Mistakes are valuable learning opportunities. A positive mathematics environment encourages students to learn from mistakes, understanding that errors are a natural part of learning.",
+                source: "Ontario Math Curriculum, Growth Mindset"
+            },
+            {
+                question: "The curriculum recommends that teachers:",
+                options: [
+                    "Follow textbooks exclusively",
+                    "Use a variety of instructional strategies",
+                    "Lecture predominantly",
+                    "Avoid using manipulatives after Grade 3"
+                ],
+                correct: 1,
+                explanation: "Effective mathematics instruction uses varied strategies - problem-based learning, inquiry, explicit teaching, collaborative work, independent practice - based on learning goals and student needs.",
+                source: "Ontario Math Curriculum, Instructional Approaches"
+            },
+            {
+                question: "Mathematical modeling in elementary grades might involve students:",
+                options: [
+                    "Using only algebra equations",
+                    "Analyzing real situations like school recycling or planning a trip",
+                    "Building physical models only",
+                    "Memorizing formulas"
+                ],
+                correct: 1,
+                explanation: "Elementary mathematical modeling involves using math to represent, analyze, and solve real-world problems like reducing waste, planning events, or understanding community issues.",
+                source: "Ontario Math Curriculum, Mathematical Modeling"
+            },
+            {
+                question: "According to the curriculum, what should guide instructional decisions?",
+                options: [
+                    "Textbook sequence only",
+                    "Student needs, curriculum expectations, and assessment evidence",
+                    "Provincial test dates",
+                    "Parental preferences"
+                ],
+                correct: 1,
+                explanation: "Instructional decisions should be guided by curriculum expectations, student needs and readiness, and ongoing assessment evidence about student learning and understanding.",
+                source: "Ontario Math Curriculum, Instructional Planning"
+            },
+            {
+                question: "The Spatial Sense strand develops students' ability to:",
+                options: [
+                    "Memorize formulas only",
+                    "Reason about shapes, space, and measurement",
+                    "Draw perfect diagrams",
+                    "Use rulers accurately"
+                ],
+                correct: 1,
+                explanation: "Spatial Sense develops students' ability to reason about geometric properties, spatial relationships, and measurement concepts - going beyond rote application of formulas.",
+                source: "Ontario Math Curriculum 2020, Spatial Sense"
+            }
+        ];
+
+        let currentTest = [];
+        let currentQuestionIndex = 0;
+        let selectedAnswer = null;
+        let answeredQuestions = [];
+        let testSettings = {
+            numQuestions: 20
+        };
+
+        function startQuiz() {
+            testSettings.numQuestions = parseInt(document.getElementById('numQuestions').value);
+            
+            // Randomly select questions
+            currentTest = [...questionBank]
+                .sort(() => Math.random() - 0.5)
+                .slice(0, testSettings.numQuestions);
+            
+            currentQuestionIndex = 0;
+            selectedAnswer = null;
+            answeredQuestions = currentTest.map(() => ({
+                selectedAnswer: null,
+                isCorrect: null,
+                hasAnswered: false
+            }));
+            
+            document.querySelector('.start-screen').classList.remove('active');
+            document.querySelector('.quiz-screen').classList.add('active');
+            
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const question = currentTest[currentQuestionIndex];
+            const answered = answeredQuestions[currentQuestionIndex];
+            
+            document.querySelector('.question-number').textContent = 
+                `Question ${currentQuestionIndex + 1}`;
+            document.querySelector('.progress-text').textContent = 
+                `${currentQuestionIndex + 1} of ${currentTest.length}`;
+            document.querySelector('.question-text').textContent = question.question;
+            
+            const optionsContainer = document.querySelector('.options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const li = document.createElement('li');
+                li.className = 'option';
+                
+                if (answered.hasAnswered) {
+                    li.classList.add('disabled');
+                    if (index === question.correct) {
+                        li.classList.add('correct');
+                    }
+                    if (index === answered.selectedAnswer && index !== question.correct) {
+                        li.classList.add('incorrect');
+                    }
+                }
+                
+                li.innerHTML = `
+                    <input type="radio" name="answer" value="${index}" 
+                        ${answered.hasAnswered ? 'disabled' : ''}
+                        ${answered.selectedAnswer === index ? 'checked' : ''}>
+                    ${option}
+                `;
+                
+                if (!answered.hasAnswered) {
+                    li.onclick = () => selectOption(index);
+                }
+                
+                optionsContainer.appendChild(li);
+            });
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').style.display = 
+                currentQuestionIndex > 0 ? 'inline-block' : 'none';
+            
+            const feedback = document.querySelector('.feedback');
+            if (answered.hasAnswered) {
+                showFeedback(answered.isCorrect);
+                document.getElementById('checkBtn').style.display = 'none';
+                document.getElementById('nextBtn').style.display = 
+                    currentQuestionIndex < currentTest.length - 1 ? 'inline-block' : 'none';
+                document.getElementById('finishBtn').style.display = 
+                    currentQuestionIndex === currentTest.length - 1 ? 'inline-block' : 'none';
+            } else {
+                feedback.classList.remove('show');
+                document.getElementById('checkBtn').style.display = 'inline-block';
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('finishBtn').style.display = 'none';
+            }
+        }
+
+        function selectOption(index) {
+            selectedAnswer = index;
+            
+            document.querySelectorAll('.option').forEach((opt, i) => {
+                if (i === index) {
+                    opt.classList.add('selected');
+                } else {
+                    opt.classList.remove('selected');
+                }
+            });
+            
+            const radios = document.querySelectorAll('input[name="answer"]');
+            radios[index].checked = true;
+        }
+
+        function checkAnswer() {
+            if (selectedAnswer === null) {
+                alert('Please select an answer before checking.');
+                return;
+            }
+            
+            const question = currentTest[currentQuestionIndex];
+            const isCorrect = selectedAnswer === question.correct;
+            
+            answeredQuestions[currentQuestionIndex] = {
+                selectedAnswer: selectedAnswer,
+                isCorrect: isCorrect,
+                hasAnswered: true
+            };
+            
+            // Update option styling
+            document.querySelectorAll('.option').forEach((opt, i) => {
+                opt.classList.add('disabled');
+                if (i === question.correct) {
+                    opt.classList.add('correct');
+                }
+                if (i === selectedAnswer && i !== question.correct) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            showFeedback(isCorrect);
+            
+            // Update buttons
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 
+                currentQuestionIndex < currentTest.length - 1 ? 'inline-block' : 'none';
+            document.getElementById('finishBtn').style.display = 
+                currentQuestionIndex === currentTest.length - 1 ? 'inline-block' : 'none';
+        }
+
+        function showFeedback(isCorrect) {
+            const feedback = document.querySelector('.feedback');
+            const question = currentTest[currentQuestionIndex];
+            
+            feedback.className = 'feedback show ' + (isCorrect ? 'correct' : 'incorrect');
+            
+            feedback.innerHTML = `
+                <h3>${isCorrect ? '✓ Correct!' : '✗ Incorrect'}</h3>
+                <p><strong>Explanation:</strong> ${question.explanation}</p>
+                <p><strong>Source:</strong> ${question.source}</p>
+            `;
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                selectedAnswer = answeredQuestions[currentQuestionIndex].selectedAnswer;
+                displayQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < currentTest.length - 1) {
+                currentQuestionIndex++;
+                selectedAnswer = answeredQuestions[currentQuestionIndex].selectedAnswer;
+                displayQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            const unanswered = answeredQuestions.filter(q => !q.hasAnswered).length;
+            
+            if (unanswered > 0) {
+                if (!confirm(`You have ${unanswered} unanswered question(s). Are you sure you want to finish?`)) {
+                    return;
+                }
+            }
+            
+            showResults();
+        }
+
+        function showResults() {
+            const correctCount = answeredQuestions.filter(q => q.isCorrect).length;
+            const totalAnswered = answeredQuestions.filter(q => q.hasAnswered).length;
+            const percentage = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
+            const passed = percentage >= 70;
+            
+            document.querySelector('.quiz-screen').classList.remove('active');
+            document.querySelector('.results-screen').classList.add('active');
+            
+            document.querySelector('.score').textContent = `${percentage}%`;
+            document.querySelector('.pass-fail').innerHTML = passed 
+                ? '<span class="pass">✓ PASS</span>' 
+                : '<span class="fail">✗ NOT YET SUCCESSFUL</span>';
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('totalCount').textContent = totalAnswered;
+            
+            // Generate review
+            const reviewContainer = document.getElementById('reviewContainer');
+            reviewContainer.innerHTML = '';
+            
+            currentTest.forEach((question, index) => {
+                const answer = answeredQuestions[index];
+                if (!answer.hasAnswered) return;
+                
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = `review-question ${answer.isCorrect ? 'correct' : 'incorrect'}`;
+                
+                reviewDiv.innerHTML = `
+                    <div class="review-header">
+                        <strong>Question ${index + 1}</strong>
+                        <span class="review-status ${answer.isCorrect ? 'correct' : 'incorrect'}">
+                            ${answer.isCorrect ? '✓ Correct' : '✗ Incorrect'}
+                        </span>
+                    </div>
+                    <p style="margin: 15px 0;">${question.question}</p>
+                    <div class="answer-comparison">
+                        <div class="answer-label">Your Answer:</div>
+                        <div style="color: ${answer.isCorrect ? '#155724' : '#721c24'}; margin-bottom: 10px;">
+                            ${question.options[answer.selectedAnswer]}
+                        </div>
+                        ${!answer.isCorrect ? `
+                            <div class="answer-label">Correct Answer:</div>
+                            <div style="color: #155724;">
+                                ${question.options[question.correct]}
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="explanation">
+                        <strong>Explanation:</strong> ${question.explanation}<br>
+                        <strong>Source:</strong> ${question.source}
+                    </div>
+                `;
+                
+                reviewContainer.appendChild(reviewDiv);
+            });
+        }
+
+        function restartQuiz() {
+            document.querySelector('.results-screen').classList.remove('active');
+            document.querySelector('.start-screen').classList.add('active');
+        }
+    </script>
+</body>
+</html>
